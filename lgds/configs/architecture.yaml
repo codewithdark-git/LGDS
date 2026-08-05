@@ -1,0 +1,43 @@
+# LGDS architecture specification.
+# Exact dimensions from lgds.pdf Section 5.2 (Eq. 6-10). Do not change without flagging.
+
+latent:
+  d_z: 1024
+
+init_projection:
+  # phi_theta: z0 = W0 @ (W_proj @ x_pooled + b_proj) + b0
+  W0:
+    shape: [1024, 1024]
+    bias: 1024
+  params_exact: 1049600
+
+backbone_projection:
+  # W_proj: R^{d_z x d_model} + b_proj. d_model is read at runtime from the loaded
+  # Qwen3-1.7B config (PDF Sec 7.1); 2048 is the PDF's illustrative value.
+  d_model_illustrative: 2048
+  params_exact_at_d_model_2048: 2098176
+
+recursive_block:
+  # f_theta: z_t = sigma(W2 @ sigma(W1 @ [z_{t-1}; x] + b1) + b2), hidden h=4096
+  hidden_expansion: 4096
+  input_concat_dim: 2048        # 2 * d_z
+  params_exact: 12588032
+
+decode_head:
+  # g_theta: fixed-length non-autoregressive, L_max=16, restricted |Sigma|=8192
+  l_max: 16
+  vocab_size: 8192
+  params_exact: 25190400
+
+total_trainable_params_at_d_model_2048: 40926208
+
+backbone:
+  name: "Qwen/Qwen3-1.7B"
+  mode: frozen                  # frozen (default) | partial_finetune (Phase 2 option, PDF Sec 7.2)
+  dtype: bf16
+
+recursion:
+  t_max: 8                      # evaluation sweep is over T in {1..8} (PDF Sec 4.3)
+  t_default: 6
+
+detached_gradients: true        # PDF Def 3.1; see models/lgds_stack.py for interpretation
