@@ -1,0 +1,12 @@
+# Condition A': scheduled LGDS. mu_t = rho_t * lambda_t, rho_t monotonic increasing,
+# rho_1 ~= 0. rho_t == 1 for all t must reduce to exactly Condition A (tested).
+condition: Aprime
+label: "scheduled LGDS: direct test of the superposition-collapse risk"
+model:
+  recursive_block: flat
+loss:
+  mu_scheme: entropy
+  rho_schedule: ramp              # rho_t = (t-1)/(T-1): rho_1 = 0, rho_T = 1
+  r_source: teacher
+  gamma: null
+  final_loss_every_step: false
