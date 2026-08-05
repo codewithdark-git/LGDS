@@ -1,0 +1,25 @@
+# Resource assumptions and measurements.
+# Every field is tagged # ASSUMED or # MEASURED (prompt Sec 6, PDF Sec 8).
+# ASSUMED fields become MEASURED only after resources/profile_run.py runs and
+# writes results back into this file. train.py refuses full-scale launches unless
+# the MEASURED MFU is present and newer than the current config (operationalizes
+# Risk 8.1 / prompt Sec 6).
+
+hardware:
+  gpu_name: "A100-class"          # ASSUMED
+  peak_flops_bf16: 312e12         # ASSUMED  (TFLOPs/s bf16 peak, single GPU)
+
+training:
+  t_depth: 6                      # ASSUMED  (illustrative; the real sweep is T in {1..8})
+  exposures_D: null               # ASSUMED  (examples x epochs; unknown until data pipeline exists)
+
+utilization:
+  mfu_estimated: 0.25             # ASSUMED  (compute-bound lower bound, Assumption 8.1)
+  mfu_conservative: 0.03          # ASSUMED  (conservative planning figure, Risk 8.1)
+
+profile:
+  measured_mfu: null              # MEASURED after profile_run.py
+  measured_flops_per_sec: null    # MEASURED
+  measured_wallclock_per_step: null  # MEASURED
+  measured_peak_memory_bytes: null   # MEASURED
+  measured_at: null               # MEASURED (ISO timestamp + config fingerprint)
