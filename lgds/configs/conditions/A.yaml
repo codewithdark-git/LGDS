@@ -1,0 +1,10 @@
+# Condition A: uniform LGDS. mu_t = lambda_t for all t (Eq. 11, entropy-weighted).
+condition: A
+label: "central hypothesis, strongest form"
+model:
+  recursive_block: flat           # flat | hrm (hrm is Condition B)
+loss:
+  mu_scheme: entropy              # lambda_t = exp(gamma*H(r_t)) / Z (Eq. 11)
+  r_source: teacher
+  gamma: null                     # sweep parameter (PDF leaves gamma unspecified)
+  final_loss_every_step: false
