@@ -1,0 +1,12 @@
+# Condition B: HRM block in place of the flat block, uniform LGDS.
+# Confirmatory replication of the flat-vs-hierarchical result under the new loss;
+# NOT a novel claim. Logs must label it as confirmatory-only.
+condition: B
+label: "confirmatory only: HRM backbone in place of flat block"
+model:
+  recursive_block: hrm
+loss:
+  mu_scheme: entropy
+  r_source: teacher
+  gamma: null
+  final_loss_every_step: false
