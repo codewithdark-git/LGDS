@@ -1,0 +1,27 @@
+# Condition E: three sub-runs of Condition A with lambda_t swapped for:
+#   (i)   uniform 1/T
+#   (ii)  Eq. 11 entropy-weighted
+#   (iii) CGAR's w_t = lambda_cgar^(t-1) / Z
+# lambda_cgar is named separately from this proposal's per-step lambda_t to avoid
+# symbol collision. All three runs share the same code path (Condition A loss).
+condition: E
+label: "positions the lambda_t claim against its closest comparator"
+model:
+  recursive_block: flat
+runs:
+  - id: E_uniform
+    loss:
+      mu_scheme: uniform          # lambda_t = 1/T
+      r_source: teacher
+      gamma: null
+  - id: E_entropy
+    loss:
+      mu_scheme: entropy          # Eq. 11
+      r_source: teacher
+      gamma: null
+  - id: E_cgar
+    loss:
+      mu_scheme: cgar             # w_t = lambda_cgar^(t-1) / Z
+      lambda_cgar: 0.8            # CGAR decay constant (distinct symbol)
+      r_source: teacher
+      gamma: null
