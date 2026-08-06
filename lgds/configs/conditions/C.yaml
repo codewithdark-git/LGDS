@@ -1,0 +1,11 @@
+# Condition C: original negative control. mu_t = 0 for all t; standard deep
+# supervision repeats the final label at every step.
+condition: C
+label: "negative control: deep supervision with the final label repeated at every step"
+model:
+  recursive_block: flat
+loss:
+  mu_scheme: zero                 # mu_t = 0
+  r_source: final_label           # l_final applied at every step
+  gamma: null
+  final_loss_every_step: true
