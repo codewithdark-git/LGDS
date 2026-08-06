@@ -1,0 +1,14 @@
+# Condition D: CODI-style comparator. mu_t = 0 except one t_dagger = ceil(T/2),
+# where l_lang is replaced by an L2/L1 distance penalty against a teacher hidden
+# state (no prescribed sentence at that step; alignment only).
+condition: D
+label: "CODI-style single-point soft alignment at t* = ceil(T/2)"
+model:
+  recursive_block: flat
+loss:
+  mu_scheme: single_step          # mu_t = 0 except t_dagger
+  t_dagger: null                  # null => ceil(T/2)
+  align_metric: l2                # l2 | l1 distance vs teacher hidden state
+  r_source: teacher_hidden        # comparator: no prescribed content at t*
+  gamma: null
+  final_loss_every_step: false
