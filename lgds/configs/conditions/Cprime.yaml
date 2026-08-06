@@ -1,0 +1,13 @@
+# Condition C': PRIMARY negative control. mu_t = lambda_t but r_t is replaced by a
+# token-shuffled permutation of itself, matched in length and token-frequency
+# distribution so that H(r_t), and hence lambda_t, are identical to Condition A.
+# Only semantic/syntactic structure differs. NON-NEGOTIABLE (prompt rule 2).
+condition: Cprime
+label: "primary negative control: token-shuffled r_t, isolates linguistic structure"
+model:
+  recursive_block: flat
+loss:
+  mu_scheme: entropy
+  r_source: shuffled              # token-shuffled permutation of r_t
+  gamma: null
+  final_loss_every_step: false
