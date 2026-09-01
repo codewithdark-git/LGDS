@@ -1,0 +1,25 @@
+[project]
+name = "lgds"
+version = "0.1.0"
+description = "Step-Synchronized Language Supervision for Recursive Latent Reasoning"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "transformers>=4.46",
+    "datasets>=3.0",
+    "pyyaml>=6.0",
+    "numpy",
+    "safetensors",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hf-lifecycle @ git+https://github.com/codewithdark-git/huggingface-lifecycle.git",
+    "wandb>=0.17",
+    "python-dotenv>=1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["lgds/tests"]
+addopts = "-q"
